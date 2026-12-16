@@ -65,6 +65,9 @@ footer summary{font-weight:400;color:#dbe4f7}
   .pic img{height:180px}
   section{padding:52px 0}
   .bar{min-height:62px}
+}
+/* hamburger menu on phones and tablets (including landscape) */
+@media (max-width:1100px), (hover:none) and (pointer:coarse){
   .menu{display:grid;gap:5px;place-content:center;width:44px;height:44px;background:none;border:0;cursor:pointer}
   .menu span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--navy);transition:transform .2s,opacity .2s}
   .menu[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
