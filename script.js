@@ -65,3 +65,13 @@ if ((window.REVIEWS || []).length) {
     list.append(card);
   });
 }
+
+// mobile menu
+const menu = document.querySelector(".menu");
+const nav = document.getElementById("nav");
+const setMenu = open => {
+  nav.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+};
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
