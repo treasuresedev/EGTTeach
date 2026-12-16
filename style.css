@@ -9,11 +9,12 @@ h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:750;font-stretch:108%;margin
 h3{font-size:1.2rem;font-weight:700}
 p{color:var(--muted)}
 .wrap{max-width:1120px;margin:auto;padding:0 20px}
-section{padding:72px 0;scroll-margin-top:70px}
+section{padding:72px 0;scroll-margin-top:100px}
 header{position:sticky;top:0;z-index:9;background:var(--white);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{font:800 1.05rem/1.1 var(--head);color:var(--navy);text-decoration:none}
-.logo small{display:block;font:500 .75rem "Figtree",sans-serif;color:var(--blue)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:88px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font:800 clamp(1.3rem,5.6vw,1.75rem)/1.05 var(--head);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);text-decoration:none;padding:6px 0}
+.logo .blue{color:var(--blue)}
+.logo small{display:block;margin-top:5px;font:600 .8rem "Figtree",sans-serif;letter-spacing:.22em;color:var(--muted)}
 nav{display:flex;gap:22px;align-items:center}
 nav a{color:var(--ink);text-decoration:none;font-weight:500}
 .menu{display:none}
@@ -64,7 +65,8 @@ footer summary{font-weight:400;color:#dbe4f7}
   .hero img{height:300px;border-radius:70px 8px 8px 8px}
   .pic img{height:180px}
   section{padding:52px 0}
-  .bar{min-height:62px}
+  .bar{min-height:84px;flex-wrap:nowrap}
+  .logo span{display:block}
 }
 /* hamburger menu on phones and tablets (including landscape) */
 @media (max-width:1100px), (hover:none) and (pointer:coarse){
