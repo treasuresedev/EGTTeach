@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reviews admin</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="wrap" style="max-width:640px;padding-top:40px;padding-bottom:60px">
+  <h2>Reviews admin</h2>
+
+  <form id="lock">
+    <label>Admin code<input type="password" id="code" inputmode="numeric" required></label>
+    <button class="btn">Open</button>
+    <p id="wrong" role="alert"></p>
+  </form>
+
+  <div id="panel" hidden>
+    <form id="add">
+      <label>Paste the WhatsApp review<textarea id="msg" rows="6" required placeholder="REVIEW&#10;Name: ...&#10;Service: ...&#10;Rating: 5&#10;Review: ..."></textarea></label>
+      <button class="btn">Add review</button>
+      <p id="note" role="alert"></p>
+    </form>
+    <div id="items"></div>
+    <h3 style="margin:28px 0 8px">Publish</h3>
+    <p>Copy, replace everything in <b>reviews.js</b> on GitHub, then commit.</p>
+    <p style="margin:12px 0"><button class="btn" id="copy">Copy reviews.js</button> <button class="btn line" id="reset">Reload from live site</button></p>
+    <textarea id="out" rows="10" readonly></textarea>
+  </div>
+</main>
+<script src="../reviews.js"></script>
+<script>
+// Screen lock only: this page cannot change the live website.
+const HASH = "9376e2cd1211c3bd35b3882ab178fced52df654351f953cacbe2c913132f20ec";
+const $ = id => document.getElementById(id);
+let list = JSON.parse(sessionStorage.getItem("draft") || "null") || window.REVIEWS || [];
+
+function show() {
+  $("lock").hidden = true;
+  $("panel").hidden = false;
+  draw();
+}
+if (sessionStorage.getItem("admin") === "yes") show();
+
+$("lock").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!window.crypto || !crypto.subtle) return $("wrong").textContent = "Open this page with https.";
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode($("code").value));
+  const hex = [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (hex !== HASH) return $("wrong").textContent = "Wrong code.";
+  sessionStorage.setItem("admin", "yes");
+  show();
+});
+
+function draw() {
+  sessionStorage.setItem("draft", JSON.stringify(list));
+  $("out").value = "// Approved customer reviews. Replace this file with the text from /admin.\nwindow.REVIEWS = " + JSON.stringify(list, null, 2) + ";\n";
+  $("items").textContent = "";
+  list.forEach((r, i) => {
+    const box = document.createElement("div");
+    box.className = "review";
+    const p = document.createElement("p");
+    p.textContent = `${r.name} (${r.service}, ${r.rating}/5): ${r.text}`;
+    const del = document.createElement("button");
+    del.className = "btn line";
+    del.textContent = "Delete";
+    del.onclick = () => { if (confirm("Delete this review?")) { list.splice(i, 1); draw(); } };
+    box.append(p, del);
+    $("items").append(box);
+  });
+}
+
+$("add").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = $("msg").value.match(/Name:\s*(.+?)\s*\n\s*Service:\s*(.+?)\s*\n\s*Rating:\s*([1-5])\s*\n\s*Review:\s*([\s\S]+)/i);
+  if (!m) return $("note").textContent = "Paste the whole message, from Name to the end.";
+  list.unshift({ name: m[1], service: m[2], rating: Number(m[3]), text: m[4].trim() });
+  $("msg").value = "";
+  $("note").textContent = "Added. Now copy and publish.";
+  draw();
+});
+
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("out").value); $("copy").textContent = "Copied"; }
+  catch { $("out").select(); $("note").textContent = "Press and hold the box below to copy."; }
+};
+$("reset").onclick = () => { sessionStorage.removeItem("draft"); location.reload(); };
+</script>
+</body>
+</html>
