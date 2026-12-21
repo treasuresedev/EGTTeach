@@ -14,7 +14,7 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Excellent Genius Tech home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#08214f"/><ellipse cx="24" cy="25" rx="16" ry="8" transform="rotate(-25 24 25)" fill="none" stroke="#d4a937" stroke-width="3"/><circle cx="35" cy="14" r="3.2" fill="#fff"/><circle cx="24" cy="25" r="4" fill="#5b8cff"/></svg><span class="name"><b>Excellent</b> <b class="blue">Genius Tech</b><small>Akure, Ondo State</small></span></a>
+    <a class="logo" href="#top" aria-label="Excellent Genius Tech home"><img class="mark" src="media/logo-mark.jpg" alt=""><span class="name"><b>Excellent</b> <b class="blue">Genius Tech</b><small>Akure, Ondo State</small></span></a>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav id="nav"><a href="#services">Services</a><a href="#about">About</a><a href="#gallery" id="navgal" hidden>Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a class="navcta" id="navcta" data-msg="Hello, please I need a quote.">Get a quote</a></nav>
     
@@ -23,17 +23,26 @@
 
 <main id="top">
 <section class="hero2">
-  <img class="bg" src="https://images.unsplash.com/photo-1770901157799-75ac60e5758e?auto=format&fit=crop&w=1600&q=75" alt="">
-  <div class="wrap">
-    <p class="eyebrow">Security &bull; Automation &bull; Energy &bull; Wellness</p>
-    <h1>Your security, comfort and <em>technology</em> partner.</h1>
-    <blockquote class="motto2">&ldquo;We don't just create keys, we solve automatic challenges.&rdquo;</blockquote>
-    <div class="actions">
-      <a class="btn gold" data-msg="Hello, please I need enquiries on your services."><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
-      <a class="btn ghost" href="#services">Explore services</a>
+  <div class="wrap herogrid">
+    <div>
+      <p class="eyebrow">Security &bull; Automation &bull; Energy &bull; Wellness</p>
+      <h1>Your security, comfort and <em>technology</em> partner.</h1>
+      <blockquote class="motto2">&ldquo;We don't just create keys, we solve automatic challenges.&rdquo;</blockquote>
+      <div class="actions">
+        <a class="btn gold" data-msg="Hello, please I need enquiries on your services."><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+        <a class="btn ghost" href="#services">Explore services</a>
+      </div>
+      <ul class="trust"><li>Akure &amp; Ondo State</li><li>Homes &amp; businesses</li><li>WhatsApp-ready support</li></ul>
     </div>
-    <ul class="trust"><li>Akure &amp; Ondo State</li><li>Homes &amp; businesses</li><li>WhatsApp-ready support</li></ul>
+    <div class="shots">
+      <img class="s1" src="media/gate2.jpg" alt="Automatic gate opened from a phone at a modern home">
+      <img class="s2" src="media/key.jpg" alt="Technician programming a car key with a diagnostic tablet">
+    </div>
   </div>
+</section>
+
+<section class="brand">
+  <div class="wrap"><img src="media/logo.jpg" alt="Excellent Genius Tech logo. We don't just create keys, we solve automatic challenges."></div>
 </section>
 
 <section id="services">
@@ -43,7 +52,7 @@
     <p>Pick a service and message us about it directly.</p>
     <div class="chips"><a href="#vehicle">Vehicle</a><a href="#security">Security &amp; access</a><a href="#power">Power &amp; smart living</a><a href="#wellness">Wellness</a></div>
     <div class="group" id="vehicle">
-      <div class="pic"><h3>Vehicle keys and tracking</h3><img loading="lazy" src="https://images.unsplash.com/photo-1770901157799-75ac60e5758e?auto=format&fit=crop&w=800&q=75" alt="Hand holding a car key in front of a car"></div>
+      <div class="pic"><h3>Vehicle keys and tracking</h3><img loading="lazy" src="media/key.jpg" alt="Technician programming a car key"></div>
       <div class="cards">
         <div class="item" data-s="Automobile Key Services"><div><h3>Automobile key services</h3><p>Key cutting, spare and smart keys, lost or broken keys.</p></div></div>
         <div class="item" data-s="Remote Programming"><div><h3>Remote programming</h3><p>Remote syncing, repairs, replacements and spares.</p></div></div>
@@ -51,7 +60,7 @@
       </div>
     </div>
     <div class="group" id="security">
-      <div class="pic"><h3>Security and access</h3><img loading="lazy" src="https://images.unsplash.com/photo-1530151928300-3864d0e5d178?auto=format&fit=crop&w=800&q=75" alt="Two security cameras mounted on a wall"></div>
+      <div class="pic"><h3>Security and access</h3><img loading="lazy" src="media/gate1.jpg" alt="Automatic sliding gate with keypad entry"></div>
       <div class="cards">
         <div class="item" data-s="CCTV Camera Installation"><div><h3>CCTV cameras</h3><p>Indoor and outdoor cameras with viewing on your phone.</p></div></div>
         <div class="item" data-s="Electric Fencing"><div><h3>Electric fencing</h3><p>Perimeter protection for homes and businesses.</p></div></div>
