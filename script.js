@@ -75,3 +75,57 @@ const setMenu = open => {
 };
 menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+
+// contact details: add the real Facebook link and TikTok handle here
+const CONTACT = {
+  phones: ["+234 913 837 7341"],
+  email: "contact@excellentgeniustech.com",
+  facebook: "",  // e.g. "https://www.facebook.com/yourpage"
+  tiktok: ""     // e.g. "@yourhandle"
+};
+const reachLink = (cls, icon, label, href) => {
+  const a = document.createElement("a");
+  if (cls) a.className = cls;
+  a.href = href;
+  if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  const i = document.createElement("i");
+  i.className = icon;
+  i.setAttribute("aria-hidden", "true");
+  a.append(i, document.createTextNode(label));
+  return a;
+};
+document.querySelectorAll("[data-reach]").forEach(box => {
+  const social = box.dataset.reach === "social";
+  if (!social) {
+    box.append(reachLink("wa", "fa-brands fa-whatsapp", "WhatsApp", link(BUSINESS, "Hello, please I need enquiries on your services.")));
+    CONTACT.phones.forEach(p => box.append(reachLink("", "fa-solid fa-phone", p, "tel:" + p.replace(/[^+\d]/g, ""))));
+    box.append(reachLink("", "fa-solid fa-envelope", CONTACT.email, "mailto:" + CONTACT.email));
+  }
+  if (/^https:\/\//.test(CONTACT.facebook)) box.append(reachLink("", "fa-brands fa-facebook-f", "Facebook", CONTACT.facebook));
+  if (CONTACT.tiktok) {
+    const h = CONTACT.tiktok.replace(/^@/, "").replace(/[^\w.]/g, "");
+    box.append(reachLink("", "fa-brands fa-tiktok", "TikTok", "https://www.tiktok.com/@" + h));
+  }
+});
+
+// gallery appears only when it has items
+if ((window.GALLERY || []).length) {
+  document.getElementById("gallery").hidden = false;
+  document.getElementById("navgal").hidden = false;
+  const gal = document.getElementById("gal");
+  window.GALLERY.forEach(g => {
+    const fig = document.createElement("figure");
+    let el;
+    if (g.type === "video") {
+      el = document.createElement("video");
+      el.controls = true; el.preload = "metadata"; el.playsInline = true;
+    } else {
+      el = document.createElement("img");
+      el.loading = "lazy"; el.alt = g.caption || "Completed project";
+    }
+    el.src = g.src;
+    fig.append(el);
+    if (g.caption) { const c = document.createElement("figcaption"); c.textContent = g.caption; fig.append(c); }
+    gal.append(fig);
+  });
+}
