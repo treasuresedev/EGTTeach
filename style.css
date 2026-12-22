@@ -182,3 +182,8 @@ footer .tagline{color:var(--gold)}
   .shots{padding-bottom:50px}
   .brand{padding:28px 0}
 }
+
+/* v4: EGT logo */
+.logo .mark{height:44px;width:auto}
+.brand img{max-width:520px}
+@media(max-width:820px){.logo .mark{height:36px}.brand img{max-width:340px}}
