@@ -74,8 +74,8 @@ nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); 
 const CONTACT = {
   phones: ["+234 913 837 7341"],
   email: "contact@excellentgeniustech.com",
-  facebook: "",  // e.g. "https://www.facebook.com/yourpage"
-  tiktok: ""     // e.g. "@yourhandle"
+  facebook: "https://www.facebook.com/share/1CXrCFoZbA/",
+  tiktok: "@exceptional_kena"
 };
 const reachLink = (cls, icon, label, href) => {
   const a = document.createElement("a");
