@@ -26,7 +26,12 @@ const ART={
 const draw=k=>`<svg viewBox="0 0 160 100" aria-hidden="true" stroke="${N}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ART[k]}</svg>`;
 
 document.querySelectorAll("[data-s]").forEach(row => {
-  row.insertAdjacentHTML("afterbegin", draw(row.dataset.s));
+  const PHOTOS = { "CCTV Camera Installation": ["media/cctv-4g-solar.jpg", "4G solar-powered CCTV camera"] };
+  if (PHOTOS[row.dataset.s]) {
+    row.insertAdjacentHTML("afterbegin", `<img class="prod" src="${PHOTOS[row.dataset.s][0]}" alt="${PHOTOS[row.dataset.s][1]}" loading="lazy">`);
+  } else {
+    row.insertAdjacentHTML("afterbegin", draw(row.dataset.s));
+  }
   const a = document.createElement("a");
   a.className = "ask";
   a.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat';
