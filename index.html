@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header>
@@ -142,16 +142,22 @@
     <div>
       <p class="kicker">Contact us</p>
       <h2>Request a service</h2>
-      <p>Fill in the form and it opens WhatsApp with your details typed. You can attach a photo there.</p>
+      <p>Send us a message and we will reply by email or phone. For a quicker answer, chat with us on WhatsApp.</p>
       <div class="reach" data-reach></div>
     </div>
-    <form id="request">
-      <label>Service<select name="service" id="pick"></select></label>
-      <label>Your name<input name="name" required></label>
+    <div>
+    <form id="request" action="https://forx.voryn.xyz/f/f792xca" method="POST" target="sent">
+      <label>Service<select name="service" id="pick" required></select></label>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
       <label>Location<input name="location" required></label>
-      <label>What do you need?<textarea name="text" rows="4" required></textarea></label>
-      <button class="btn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send on WhatsApp</button>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+      <button class="btn" type="submit">Send message</button>
     </form>
+    <p id="thanks" class="thanks" role="status" hidden>Thank you. Your message has been sent and we will reply soon.</p>
+    <iframe name="sent" title="Form response" hidden></iframe>
+    </div>
   </div>
 </section>
 </main>
@@ -185,6 +191,6 @@
 
 <script src="reviews.js"></script>
 <script src="gallery.js"></script>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

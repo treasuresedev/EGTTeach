@@ -43,7 +43,24 @@ const send = (id, number, build) => document.getElementById(id).addEventListener
   location.href = link(number, build(Object.fromEntries(new FormData(e.target))));
 });
 send("review", REVIEWS, d => `REVIEW\nName: ${d.name}\nService: ${d.service}\nRating: ${d.rating}\nReview: ${d.text}`);
-send("request", BUSINESS, d => `Hello, please I need enquiries on ${d.service}.\nName: ${d.name}\nLocation: ${d.location}\n${d.text}`);
+// contact form posts to the form service; show a thank-you when it has been sent
+(() => {
+  const form = document.getElementById("request");
+  const frame = document.querySelector("iframe[name=sent]");
+  const thanks = document.getElementById("thanks");
+  let sending = false;
+  form.addEventListener("submit", () => {
+    sending = true;
+    form.querySelector("button").disabled = true;
+    form.querySelector("button").textContent = "Sending...";
+  });
+  frame.addEventListener("load", () => {
+    if (!sending) return;
+    sending = false;
+    form.hidden = true;
+    thanks.hidden = false;
+  });
+})();
 
 // approved reviews from reviews.js
 if ((window.REVIEWS || []).length) {
