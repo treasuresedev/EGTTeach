@@ -1,5 +1,4 @@
 const BUSINESS = "2349138377341"; // service enquiries
-const REVIEWS = "2348024574103";  // reviews come to you
 const link = (n, t) => `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
 
 document.querySelectorAll("[data-msg]").forEach(a => a.href = link(BUSINESS, a.dataset.msg));
