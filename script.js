@@ -35,14 +35,12 @@ document.querySelectorAll("[data-s]").forEach(row => {
   a.href = link(BUSINESS, `Hello, please I need enquiries on ${row.dataset.s}.`);
   row.append(a);
   document.getElementById("pick").add(new Option(row.dataset.s));
-  document.getElementById("rservice").add(new Option(row.dataset.s));
 });
 
 const send = (id, number, build) => document.getElementById(id).addEventListener("submit", e => {
   e.preventDefault();
   location.href = link(number, build(Object.fromEntries(new FormData(e.target))));
 });
-send("review", REVIEWS, d => `REVIEW\nName: ${d.name}\nService: ${d.service}\nRating: ${d.rating}\nReview: ${d.text}`);
 // contact form posts to the form service; show a thank-you when it has been sent
 (() => {
   const form = document.getElementById("request");
@@ -62,26 +60,6 @@ send("review", REVIEWS, d => `REVIEW\nName: ${d.name}\nService: ${d.service}\nRa
   });
 })();
 
-// approved reviews from reviews.js
-if ((window.REVIEWS || []).length) {
-  const list = document.getElementById("list");
-  list.textContent = "";
-  window.REVIEWS.forEach(r => {
-    const card = document.createElement("figure");
-    card.className = "review";
-    const add = (tag, text, cls) => {
-      const el = document.createElement(tag);
-      el.textContent = text;
-      if (cls) el.className = cls;
-      card.append(el);
-    };
-    const n = Math.min(5, Math.max(1, Number(r.rating) || 5));
-    add("div", "★".repeat(n) + "☆".repeat(5 - n), "stars");
-    add("blockquote", r.text);
-    add("figcaption", `${r.name}, ${r.service}`);
-    list.append(card);
-  });
-}
 
 // mobile menu
 const menu = document.querySelector(".menu");
