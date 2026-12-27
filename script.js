@@ -74,8 +74,8 @@ nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); 
 const CONTACT = {
   phones: ["+234 913 837 7341"],
   email: "",  // add the real address here when ready
-  facebook: "",  // paste when ready: https://www.facebook.com/share/1CXrCFoZbA/
-  tiktok: ""     // paste when ready: @exceptional_kena
+  facebook: "https://www.facebook.com/share/1CXrCFoZbA/",
+  tiktok: "@exceptional_kena"
 };
 const reachLink = (cls, icon, label, href) => {
   const a = document.createElement("a");
