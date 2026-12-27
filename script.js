@@ -73,7 +73,7 @@ nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); 
 // contact details: add the real Facebook link and TikTok handle here
 const CONTACT = {
   phones: ["+234 913 837 7341"],
-  email: "contact@excellentgeniustech.com",
+  email: "",  // add the real address here when ready
   facebook: "",  // paste when ready: https://www.facebook.com/share/1CXrCFoZbA/
   tiktok: ""     // paste when ready: @exceptional_kena
 };
@@ -93,7 +93,7 @@ document.querySelectorAll("[data-reach]").forEach(box => {
   if (!social) {
     box.append(reachLink("wa", "fa-brands fa-whatsapp", "WhatsApp", link(BUSINESS, "Hello, please I need enquiries on your services.")));
     CONTACT.phones.forEach(p => box.append(reachLink("", "fa-solid fa-phone", p, "tel:" + p.replace(/[^+\d]/g, ""))));
-    box.append(reachLink("", "fa-solid fa-envelope", CONTACT.email, "mailto:" + CONTACT.email));
+    if (CONTACT.email) box.append(reachLink("", "fa-solid fa-envelope", CONTACT.email, "mailto:" + CONTACT.email));
   }
   if (/^https:\/\//.test(CONTACT.facebook)) box.append(reachLink("", "fa-brands fa-facebook-f", "Facebook", CONTACT.facebook));
   if (CONTACT.tiktok) {
